@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyRoster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-wrapper">
+      <section class="phone-frame">
+        <div class="status-bar">
+          <span class="time">9:41</span>
+          <div class="status-icons">
+            <span>◌</span>
+            <span>∣</span>
+            <span>🔋</span>
+          </div>
+        </div>
+
+        <section class="screen active" id="welcome-screen">
+          <div class="welcome-content">
+            <img src="MyRoster.jpeg" alt="MyRoster logo" class="logo" />
+            <p class="eyebrow">SPORTS CAREER PLATFORM</p>
+            <h1>MyRoster</h1>
+            <p class="tagline">California sports careers for student athletes & recent grads.</p>
+
+            <div class="home-panel">
+              <h3>Find your best role in sports</h3>
+              <div class="stats-row home-stats">
+                <div>
+                  <strong>120+</strong>
+                  <span>Employers</span>
+                </div>
+                <div>
+                  <strong>3,400</strong>
+                  <span>Students</span>
+                </div>
+                <div>
+                  <strong>96%</strong>
+                  <span>Placement</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pathways-panel">
+              <p class="panel-label">Popular pathways</p>
+              <div class="pathways-wrap">
+                <span>Marketing</span>
+                <span>Event Ops</span>
+                <span>Coaching</span>
+                <span>Event Staff</span>
+              </div>
+            </div>
+
+            <button class="primary-btn" data-target="jobs-screen">Explore California Opportunities</button>
+            <button class="secondary-btn" data-target="profile-screen">View My Profile</button>
+          </div>
+        </section>
+
+        <section class="screen" id="jobs-screen">
+          <div class="screen-header">
+            <div>
+              <p class="eyebrow small">California Opportunities</p>
+              <h2>Jobs</h2>
+            </div>
+            <button class="filter-btn">Filter</button>
+          </div>
+          <div class="search-bar">
+            <span>🔎</span>
+            <input type="text" value="Search California teams & roles" />
+          </div>
+          <div class="job-list">
+            <article class="job-card featured">
+              <div>
+                <p class="job-type">Internship</p>
+                <h3>Game Operations Intern</h3>
+                <p class="org">LA Rams</p>
+              </div>
+              <span class="match-pill">92% Match</span>
+            </article>
+            <article class="job-card">
+              <div>
+                <p class="job-type">Full-Time</p>
+                <h3>Partnerships Coordinator</h3>
+                <p class="org">LA Chargers</p>
+              </div>
+              <span class="match-pill">88% Match</span>
+            </article>
+            <article class="job-card">
+              <div>
+                <p class="job-type">Leadership</p>
+                <h3>Community Relations Assistant</h3>
+                <p class="org">LA Galaxy</p>
+              </div>
+              <span class="match-pill">84% Match</span>
+            </article>
+            <article class="job-card">
+              <div>
+                <p class="job-type">Operations</p>
+                <h3>Events & Fan Experience</h3>
+                <p class="org">Anaheim Ducks</p>
+              </div>
+              <span class="match-pill">80% Match</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen" id="match-screen">
+          <div class="screen-header compact">
+            <div>
+              <p class="eyebrow small">Career Fit</p>
+              <h2>Match</h2>
+            </div>
+            <button class="filter-btn">Today</button>
+          </div>
+          <div class="match-panel">
+            <div class="match-circle">
+              <div>
+                <span>91%</span>
+                <p>Best Match</p>
+              </div>
+            </div>
+            <div class="match-breakdown">
+              <div><span>Skills</span><strong>95%</strong></div>
+              <div><span>Interest</span><strong>89%</strong></div>
+              <div><span>Location</span><strong>100%</strong></div>
+            </div>
+          </div>
+          <button class="match-recommendation detail-btn" data-target="employer-screen">
+            <h3>Top Recommendation</h3>
+            <p>LA Dodgers · Business Development Intern</p>
+          </button>
+
+          <div class="match-swipe">
+            <div class="swipe-header">
+              <div>
+                <p class="eyebrow small">Swipe to connect</p>
+                <h3>Match with people</h3>
+              </div>
+              <p class="swipe-instruction">Swipe right to connect, left to skip.</p>
+            </div>
+
+            <div class="swipe-area" id="swipe-area"></div>
+
+            <div class="swipe-actions">
+              <button class="circle-btn skip-btn" id="skip-btn" aria-label="Skip match">✕</button>
+              <button class="circle-btn like-btn" id="like-btn" aria-label="Connect with match">❤</button>
+            </div>
+
+            <div class="match-empty hidden" id="match-empty">
+              <p>No more matches for now. Check back later.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="profile-screen">
+          <div class="profile-top">
+            <div>
+              <p class="eyebrow small">Student Profile</p>
+              <h2>Jordan Lee</h2>
+            </div>
+            <div class="avatar">JL</div>
+          </div>
+          <div class="profile-card">
+            <p class="profile-meta">University of Southern California</p>
+            <h3>Sports Management · Senior</h3>
+            <div class="stats-row">
+              <div><strong>3.8</strong><span>GPA</span></div>
+              <div><strong>6</strong><span>Internships</span></div>
+              <div><strong>12</strong><span>Skills</span></div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h3>Background</h3>
+            <p class="profile-text">
+              Former collegiate athlete and student leader with hands-on experience in fan engagement,
+              event operations, and community outreach. Passionate about helping California sports
+              organizations create memorable experiences for fans and partners.
+            </p>
+          </div>
+
+          <div class="profile-section">
+            <h3>What they bring</h3>
+            <div class="value-list">
+              <div>
+                <strong>•</strong>
+                <span>Strong communication skills for player, fan, and partner-facing roles</span>
+              </div>
+              <div>
+                <strong>•</strong>
+                <span>Experience coordinating events, sponsorship activations, and volunteer teams</span>
+              </div>
+              <div>
+                <strong>•</strong>
+                <span>Data-driven mindset for campaign planning, analytics, and performance tracking</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h3>Strengths</h3>
+            <div class="tag-list">
+              <span>Event Planning</span>
+              <span>Social Media</span>
+              <span>Data Analysis</span>
+              <span>Leadership</span>
+              <span>Brand Strategy</span>
+              <span>Customer Service</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="employer-screen">
+          <div class="screen-header compact">
+            <div>
+              <p class="eyebrow small">Employer Profile</p>
+              <h2>LA Dodgers</h2>
+            </div>
+            <button class="filter-btn">Follow</button>
+          </div>
+          <div class="employer-banner">
+            <div>
+              <p>Baseball Team</p>
+              <h3>Los Angeles Dodgers</h3>
+            </div>
+          </div>
+          <div class="employer-grid">
+            <div>
+              <span>Location</span>
+              <strong>Los Angeles, CA</strong>
+            </div>
+            <div>
+              <span>Open Roles</span>
+              <strong>14</strong>
+            </div>
+            <div>
+              <span>Hiring</span>
+              <strong>Now</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="messages-screen">
+          <div class="screen-header compact">
+            <div>
+              <p class="eyebrow small">Saved & Messages</p>
+              <h2>Inbox</h2>
+            </div>
+            <button class="filter-btn">+ New</button>
+          </div>
+
+          <div class="messages-list" id="messages-list"></div>
+
+          <div class="chat-panel hidden" id="chat-panel">
+            <div class="chat-header">
+              <button class="text-btn" id="back-to-threads">← Back</button>
+              <div>
+                <p class="eyebrow small" id="chat-title">Networking Chat</p>
+                <h3 id="chat-subtitle">Select a conversation</h3>
+              </div>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-wrapper">
+              <input class="chat-input" id="chat-input" type="text" placeholder="Type a message..." />
+              <button class="secondary-btn chat-send" id="chat-send">Send</button>
+            </div>
+          </div>
+        </section>
+
+        <nav class="bottom-nav">
+          <button class="nav-btn active" data-target="welcome-screen">
+            <span>⌂</span>
+            <small>Home</small>
+          </button>
+          <button class="nav-btn" data-target="jobs-screen">
+            <span>◫</span>
+            <small>Jobs</small>
+          </button>
+          <button class="nav-btn" data-target="match-screen">
+            <span>◌</span>
+            <small>Match</small>
+          </button>
+          <button class="nav-btn" data-target="profile-screen">
+            <span>◍</span>
+            <small>Profile</small>
+          </button>
+          <button class="nav-btn" data-target="messages-screen">
+            <span>✉</span>
+            <small>Inbox</small>
+          </button>
+        </nav>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
